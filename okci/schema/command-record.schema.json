@@ -183,7 +183,26 @@
             "type": "array",
             "items": {}
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": ["SUPPORTED", "CONDITIONAL", "UNSUPPORTED"]
+                }
+              },
+              "required": ["status"]
+            },
+            "then": {
+              "properties": {
+                "references": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "verification_projection": {
@@ -358,5 +377,32 @@
       "minItems": 1,
       "items": {"type": "string", "minLength": 1}
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "classification": {
+            "properties": {
+              "risk_flags": {
+                "maxItems": 0
+              }
+            },
+            "required": ["risk_flags"]
+          }
+        },
+        "required": ["classification"]
+      },
+      "then": {
+        "properties": {
+          "limitations": {
+            "contains": {
+              "type": "string",
+              "pattern": "^Risk-flag justification:\\s*\\S.*$"
+            }
+          }
+        }
+      }
+    }
+  ]
 }

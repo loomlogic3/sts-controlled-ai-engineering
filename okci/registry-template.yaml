@@ -34,7 +34,7 @@ classification:
     - OBSERVE
   effects:
     - FILESYSTEM_READ
-  # Empty is structurally allowed, but requires contextual justification.
+  # Empty risk_flags requires a contextual justification in limitations using the approved prefix.
   risk_flags: []
   approval_requirement: NONE
   reversibility: REVERSIBLE
@@ -104,5 +104,5 @@ lifecycle:
   migration_limitations: null
 
 limitations:
-  - "[PLACEHOLDER: unknowns, exclusions, unsupported targets, redaction limits, or non-guarantees]"
+  - "Risk-flag justification: [PLACEHOLDER — explain why none of the defined risk flags apply to this exact command and context]"
   - "This template contains no command-specific verification evidence, compatibility claim, approval decision, or execution result."
