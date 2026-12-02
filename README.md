@@ -93,6 +93,12 @@ This repository provides:
 - [OKCI Command-Record Schema](okci/schema/command-record.schema.json)
 - [OKCI Registry Template](okci/registry-template.yaml)
 
+### Harness and automation scripts
+
+- [Harness Scripts Overview](scripts/README.md)
+- [Git Guard Wrapper](scripts/git-guard.py)
+- [Git Guard Unit Tests](tests/test_git_guard.py)
+
 ### Reusable templates
 
 - [Milestone Record](templates/milestone.md)
@@ -154,7 +160,12 @@ Version `v0.2.0` adds the reusable control toolkit:
 
 This toolkit release is complete only after it is reviewed, verified, checkpointed, published, and tagged as `v0.2.0`.
 
-The current `main` branch also contains the Control Desk, the checkpointed OKCI-001 foundation work, and the agent control layers integration (`M-2026-028`) covering Harness & Walls, Loops & Checks, Graphs & Gates, and Learning.
+Version `v0.3.0` adds the advanced control and harness foundation:
+
+- The evidence-backed Control Desk and SQLite integration
+- The OKCI command-record contract and structural schema (`OKCI-001`)
+- The 7-layer agent control architecture and undo-cost gating (`M-2026-028`)
+- Least-privilege harness automation scripts and git guard unit tests (`M-2026-030`, `M-2026-031`)
 
 
 ## Licence
