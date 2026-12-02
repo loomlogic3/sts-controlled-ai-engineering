@@ -92,6 +92,7 @@ This repository provides:
 - [OKCI Command-Record Contract](okci/command-record-contract.md)
 - [OKCI Command-Record Schema](okci/schema/command-record.schema.json)
 - [OKCI Registry Template](okci/registry-template.yaml)
+- [OKCI Record Validator](okci/validate.py)
 
 ### Harness and automation scripts
 
