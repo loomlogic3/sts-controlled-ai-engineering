@@ -10,7 +10,7 @@ AI may assist throughout the lifecycle, but it does not independently decide sco
 
 ## 2. Canonical Lifecycle
 
-Every controlled milestone follows these stages:
+Every milestone follows these stages:
 
 1. Mission
 2. Current State — Observe
@@ -27,6 +27,15 @@ Every controlled milestone follows these stages:
 13. Next Milestone
 
 A stage should not be skipped merely because the implementation appears simple.
+
+### Agent Architecture & Control Layers
+
+To prevent AI assistants from operating as unguided loops, the lifecycle incorporates the four foundational control layers:
+
+1. **Harness & Walls**: The environment, least-privilege permissions, sandboxing, and persistent session memory (`PROGRESS.md`, disk checkpoints) that outlive context windows.
+2. **Loops & Checks**: Deterministic checks that can fail (Level 3) and structured feedback loops (Level 4: expected vs. saw, fences, dead ends, and convergence exits). A check is only as strong as the weakest thing it accepts as proof.
+3. **Graphs & Gates**: Bounded execution nodes with true data dependencies, frozen read-only past states, and **Undo-Cost Gating** (One-Click Undo, Cleanup Undo, No Undo human sign-off).
+4. **Learning**: Converting every failure into a structural constraint (validator rules, permission limits, automated test requirements) rather than advisory documentation, ensuring the same class of failure never costs twice.
 
 ### Milestone state and control gates
 

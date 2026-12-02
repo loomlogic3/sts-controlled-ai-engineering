@@ -67,6 +67,9 @@ Explain the risk or acceptance criterion addressed by this record.
 
 ## 5. Verification Plan
 
+### Pre-flight failing check (Level 3 requirement)
+- [ ] A test or check reproduces the problem and was observed FAILING before implementation.
+
 ### Checks to perform
 
 1.
@@ -77,9 +80,12 @@ Explain the risk or acceptance criterion addressed by this record.
 
 Describe the fixtures, records, scenarios, or inputs used.
 
-### Expected results
+### Expected results & Structured Feedback (Level 4)
 
--
+- EXPECTED:
+- SAW:
+- FENCE (scope boundary):
+- DEAD ENDS (excluded approaches):
 
 ### Failure conditions
 

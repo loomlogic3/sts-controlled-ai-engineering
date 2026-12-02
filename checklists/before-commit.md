@@ -52,6 +52,7 @@ A commit should represent one coherent, verified, recoverable change. It should 
 
 ## 4. Verification
 
+- [ ] A pre-flight failing check (Level 3 requirement) was observed failing before implementation.
 - [ ] Acceptance criteria are defined.
 - [ ] Targeted checks passed.
 - [ ] Broader tests passed where required.

@@ -146,6 +146,7 @@ If a stop condition occurs, execution must stop. Do not reinterpret failure as p
 
 ## 8. Recovery and Reversibility
 
+- [ ] Undo-Cost Gating tier evaluated (One-Click Undo / Cleanup Undo / No Undo).
 - [ ] Reversibility has been evaluated.
 - [ ] Previous safe state is known.
 - [ ] Backup, snapshot, or Git checkpoint is identified.

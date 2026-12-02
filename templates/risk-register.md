@@ -41,6 +41,12 @@ A risk is not resolved merely because it has been documented. Every material ris
 - High — Require explicit approval, recovery planning, and strong evidence
 - Critical — Block execution until separately approved and preflight verified
 
+### Undo-Cost Gating Tiers (Level 6)
+
+- **One-Click Undo** (docs, tests, single pure functions) -> Ships on green test evidence.
+- **Cleanup Undo** (shared helpers, internal schemas, refactoring) -> Requires green test evidence + trace inspection + second opinion.
+- **No Undo** (migrations, destructive actions, external messaging, payments, production changes) -> Requires separate explicit human approval and pre-flight verification.
+
 ## Active Risks
 
 | ID | Risk | Category | Likelihood | Impact | Priority | Owner | Status |
