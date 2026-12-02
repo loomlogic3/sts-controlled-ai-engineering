@@ -36,6 +36,14 @@ The canonical lifecycle is:
 
 Each stage creates a control boundary. Work should not advance merely because an AI system is capable of continuing.
 
+### Agent Control Architecture
+
+To ensure assistants operate safely, the method incorporates four foundational control layers:
+- **Harness & Walls**: Environments, least-privilege permissions, sandboxing, and persistent session memory (`PROGRESS.md`, disk checkpoints).
+- **Loops & Checks**: Deterministic checks that can fail (Level 3) and structured feedback loops (Level 4: expected vs. saw, fences, dead ends).
+- **Graphs & Gates**: Bounded nodes with data dependencies, frozen read-only past states, and **Undo-Cost Gating** (One-Click Undo, Cleanup Undo, No Undo).
+- **Learning**: Translating every failure into structural constraints so mistakes never cost twice.
+
 ## Operating Principles
 
 - Research first, build second, deploy third.
@@ -146,11 +154,7 @@ Version `v0.2.0` adds the reusable control toolkit:
 
 This toolkit release is complete only after it is reviewed, verified, checkpointed, published, and tagged as `v0.2.0`.
 
-The current `main` branch also contains the Control Desk and OKCI foundation
-work that followed `v0.2.0`. The current repository state must be checked with
-Git before making claims about a later release. At the latest review, the
-branch matched `origin/main`, while twelve OKCI assessment reports remained
-untracked and had not been included in a checkpoint.
+The current `main` branch also contains the Control Desk, the checkpointed OKCI-001 foundation work, and the agent control layers integration (`M-2026-028`) covering Harness & Walls, Loops & Checks, Graphs & Gates, and Learning.
 
 
 ## Licence
