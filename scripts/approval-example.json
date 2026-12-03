@@ -1,0 +1,11 @@
+{
+  "approval_id": "A-2026-028",
+  "status": "approved",
+  "approver": "Human approver name or role",
+  "repository": "/absolute/path/to/repository",
+  "operations": ["commit"],
+  "arguments": ["-m", "approved change"],
+  "global_options": [],
+  "expires_at": "2099-01-01T00:00:00Z",
+  "nonce": "one-time-value"
+}

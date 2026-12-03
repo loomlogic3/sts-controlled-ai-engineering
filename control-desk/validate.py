@@ -105,6 +105,48 @@ def validate_references(records: list[Path]) -> list[str]:
             value = values.get(field, "")
             if value and value != "null" and value not in known_ids:
                 errors.append(f"{path}: {field} references missing record '{value}'")
+
+        if values.get("record_type") == "milestone":
+            for field, expected_type in (("approval_id", "approval"), ("verification_id", "verification")):
+                reference = values.get(field, "")
+                if not reference or reference == "null" or reference not in known_ids:
+                    continue
+                target = next(
+                    target_values
+                    for target_values in metadata_by_path.values()
+                    if target_values.get("id") == reference
+                )
+                if target.get("record_type") != expected_type:
+                    errors.append(
+                        f"{path}: {field} must reference a {expected_type} record, found '{target.get('record_type')}'"
+                    )
+                if expected_type == "verification" and target.get("milestone_id") != values.get("id"):
+                    errors.append(f"{path}: verification '{reference}' does not reference this milestone")
+    return errors
+
+
+def validate_milestone_state(path: Path, values: dict[str, str]) -> list[str]:
+    """Check lifecycle invariants that front-matter shape validation cannot catch."""
+    if values.get("record_type") != "milestone":
+        return []
+
+    errors: list[str] = []
+    status = values.get("status")
+    stage = values.get("current_stage")
+    if status == "complete":
+        if stage != "complete":
+            errors.append(f"{path}: complete milestones must have current_stage 'complete'")
+        for field in ("verification_id", "git_checkpoint"):
+            if not values.get(field) or values[field] == "null":
+                errors.append(f"{path}: complete milestones require {field}")
+
+        body = path.read_text(encoding="utf-8")
+        unchecked = re.findall(r"^- \[ \]", body, flags=re.MULTILINE)
+        if unchecked:
+            errors.append(f"{path}: complete milestones cannot contain unchecked acceptance criteria")
+
+    if stage == "complete" and status != "complete":
+        errors.append(f"{path}: current_stage 'complete' requires status 'complete'")
     return errors
 
 
@@ -130,6 +172,8 @@ def main() -> int:
     for path in records:
         errors.extend(validate_record(path))
         errors.extend(validate_links(path))
+        values, _ = parse_front_matter(path)
+        errors.extend(validate_milestone_state(path, values))
     errors.extend(validate_references(records))
     if errors:
         print("Control Desk validation failed:")

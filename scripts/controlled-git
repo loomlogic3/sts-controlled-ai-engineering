@@ -1,0 +1,3 @@
+#!/bin/sh
+# Controlled Git entry point for harnesses. Direct system Git remains outside this boundary.
+exec python3 "$(dirname "$0")/git-guard.py" "$@"

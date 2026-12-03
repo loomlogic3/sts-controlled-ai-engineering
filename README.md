@@ -98,7 +98,9 @@ This repository provides:
 
 - [Harness Scripts Overview](scripts/README.md)
 - [Git Guard Wrapper](scripts/git-guard.py)
+- [Controlled Git Entry Point](scripts/controlled-git)
 - [Git Guard Unit Tests](tests/test_git_guard.py)
+- [Python Verification Dependencies](requirements.txt)
 
 ### Reusable templates
 
