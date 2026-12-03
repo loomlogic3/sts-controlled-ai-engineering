@@ -1,0 +1,28 @@
+schema_version: 1
+graph_id: sample-doc-check
+description: Illustrative graph plan showing a documentation review followed by a verification step.
+nodes:
+  - id: inspect
+    purpose: Inspect the proposed documentation change.
+    depends_on: []
+    command: [git, diff, --check]
+    working_directory: .
+    approval_class: NONE
+    approval_ref: null
+    expected_result: The diff contains no whitespace errors.
+    verify: [git, diff, --check]
+    stop_conditions:
+      - The repository is not the intended working tree.
+      - The command returns a non-zero status.
+  - id: validate-records
+    purpose: Validate the Control Desk records after review.
+    depends_on: [inspect]
+    command: [python3, control-desk/validate.py]
+    working_directory: .
+    approval_class: NONE
+    approval_ref: null
+    expected_result: All authoritative Control Desk records pass validation.
+    verify: [python3, control-desk/validate.py]
+    stop_conditions:
+      - Any record validation error is reported.
+      - The repository state changes outside the approved scope.

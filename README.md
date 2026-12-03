@@ -101,6 +101,9 @@ This repository provides:
 - [Controlled Git Entry Point](scripts/controlled-git)
 - [Git Guard Unit Tests](tests/test_git_guard.py)
 - [Python Verification Dependencies](requirements.txt)
+- [Harness Graph Contract and Dry-Run Planner](harness/README.md)
+- [Example Harness Graph](harness/example-graph.yaml)
+- [Graph Plan Validator](scripts/graph-plan.py)
 
 ### Reusable templates
 
