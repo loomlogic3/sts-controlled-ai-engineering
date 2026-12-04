@@ -36,13 +36,18 @@ The canonical lifecycle is:
 
 Each stage creates a control boundary. Work should not advance merely because an AI system is capable of continuing.
 
-### Agent Control Architecture
+### Agent Control Domains
 
-To ensure assistants operate safely, the method incorporates four foundational control layers:
-- **Harness & Walls**: Environments, least-privilege permissions, sandboxing, and persistent session memory (`PROGRESS.md`, disk checkpoints).
-- **Loops & Checks**: Deterministic checks that can fail (Level 3) and structured feedback loops (Level 4: expected vs. saw, fences, dead ends).
-- **Graphs & Gates**: Bounded nodes with data dependencies, frozen read-only past states, and **Undo-Cost Gating** (One-Click Undo, Cleanup Undo, No Undo).
-- **Learning**: Translating every failure into structural constraints so mistakes never cost twice.
+STS defines four foundational agent control domains:
+
+1. **Harness & Walls** — the controlled environment, permissions, execution boundaries, and persistence rules within which work is allowed.
+2. **Loops & Checks** — bounded work cycles, deterministic verification, feedback, failure handling, and stop conditions.
+3. **Graphs & Gates** — dependencies, execution ordering, approval gates, bounded transitions, and recovery-aware progression.
+4. **Learning** — converting verified lessons into improved constraints, checks, procedures, and reusable knowledge.
+
+These are four complementary control domains. They are not a seven-layer architecture, and they are not additional stages in the 13-stage STS controlled engineering lifecycle. They are also distinct from the three responsibility layers defined by OKCI.
+
+See [STS Agent Control Domains](AGENT-CONTROL-DOMAINS.md) for their definitions, boundaries, relationships, and current implementation assessment.
 
 ## Operating Principles
 
@@ -75,6 +80,7 @@ This repository provides:
 ## Documentation and Toolkit
 
 ### Canonical method
+- [STS Agent Control Domains](AGENT-CONTROL-DOMAINS.md)
 
 - [Controlled AI Engineering Method](METHOD.md)
 - [STS Control Desk Specification](CONTROL-DESK.md)
@@ -170,7 +176,7 @@ Version `v0.3.0` adds the advanced control and harness foundation:
 
 - The evidence-backed Control Desk and SQLite integration
 - The OKCI command-record contract and structural schema (`OKCI-001`)
-- The 7-layer agent control architecture and undo-cost gating (`M-2026-028`)
+- The four foundational agent control domains and undo-cost gating, documented in the historical milestone records (`M-2026-028`, `M-2026-029`); the original seven-layer terminology remains an unresolved historical reference.
 - Least-privilege harness automation scripts and git guard unit tests (`M-2026-030`, `M-2026-031`)
 
 

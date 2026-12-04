@@ -28,14 +28,27 @@ Every milestone follows these stages:
 
 A stage should not be skipped merely because the implementation appears simple.
 
-### Agent Architecture & Control Layers
+### Agent Control Domains
 
-To prevent AI assistants from operating as unguided loops, the lifecycle incorporates the four foundational control layers:
+STS uses four foundational agent control domains. They describe complementary areas of control over how engineering work is performed:
 
-1. **Harness & Walls**: The environment, least-privilege permissions, sandboxing, and persistent session memory (`PROGRESS.md`, disk checkpoints) that outlive context windows.
-2. **Loops & Checks**: Deterministic checks that can fail (Level 3) and structured feedback loops (Level 4: expected vs. saw, fences, dead ends, and convergence exits). A check is only as strong as the weakest thing it accepts as proof.
-3. **Graphs & Gates**: Bounded execution nodes with true data dependencies, frozen read-only past states, and **Undo-Cost Gating** (One-Click Undo, Cleanup Undo, No Undo human sign-off).
-4. **Learning**: Converting every failure into a structural constraint (validator rules, permission limits, automated test requirements) rather than advisory documentation, ensuring the same class of failure never costs twice.
+1. **Harness & Walls** — defines the controlled environment, permissions, execution boundaries, and persistence rules within which work is allowed.
+2. **Loops & Checks** — governs bounded work cycles, deterministic verification, feedback, failure handling, and explicit stop conditions.
+3. **Graphs & Gates** — represents dependencies and execution ordering, and defines approval gates and bounded progression between work items.
+4. **Learning** — turns verified lessons into improved constraints, checks, procedures, and reusable knowledge.
+
+These domains work together, but they are not interchangeable and do not represent a sequence of lifecycle stages.
+
+Keep the following concepts distinct:
+
+- **STS controlled engineering lifecycle:** the 13-stage process from Mission through Next Milestone. It governs the progression of an engineering task.
+- **STS agent control domains:** the four domains listed above. They describe the responsibilities that control the work.
+- **OKCI responsibility layers:** OKCI, project operational profiles, and the STS Control Desk, as defined in `okci/architecture-and-classification.md`. These describe the separation of command knowledge, project context, and governance authority.
+- **Implementation components:** scripts, validators, schemas, templates, databases, dashboards, and other mechanisms. A component may support one or more domains, but it is not itself a control domain.
+
+A written domain definition or a passing documentation validator does not establish that a control is enforced at runtime. Implementation claims require evidence from the relevant code, tests, actual execution path, and operational records.
+
+See [STS Agent Control Domains](AGENT-CONTROL-DOMAINS.md) for the authoritative domain definitions, responsibility boundaries, implementation assessment, and historical terminology reconciliation.
 
 ### Milestone state and control gates
 
